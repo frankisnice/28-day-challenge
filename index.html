@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Azani | AI Mastery Challenge</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg,#111827,#243b70);
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a8b5d1;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #151d32;
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: #ffffff10;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat h2 {
+    margin: 0;
+    color: #60a5fa;
+}
+
+.progress-track {
+    height: 12px;
+    background: #303950;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#3b82f6,#22c55e);
+    transition: 0.4s;
+}
+
+.weeks {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+    gap: 15px;
+}
+
+.week {
+    background: #151d32;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.day {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    background: #202a43;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.day:hover {
+    background: #2b3a60;
+}
+
+.day input {
+    accent-color: #22c55e;
+    width: 18px;
+    height: 18px;
+}
+
+.day:has(input:checked) {
+    background: #163b32;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #202a43;
+    border: 1px solid #394663;
+    color: white;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.resources a {
+    color: #93c5fd;
+    background: #202a43;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    color: #8492b2;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>AZANI DIGITAL SOLUTIONS</p>
+    <h1>28-Day AI Mastery Challenge</h1>
+    <p class="subtitle">
+        Learn AI • Build Skills • Create Projects
+    </p>
+    <p>January 4 – January 31, 2027</p>
+
+    <div class="container stats">
+        <div class="stat">
+            <h2 id="completed">0</h2>
+            <small>Days Completed</small>
+        </div>
+
+        <div class="stat">
+            <h2 id="remaining">28</h2>
+            <small>Days Remaining</small>
+        </div>
+
+        <div class="stat">
+            <h2 id="percentage">0%</h2>
+            <small>Progress</small>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Challenge Progress</h2>
+        <div class="progress-track">
+            <div id="progress"></div>
+        </div>
+        <p id="message">Your journey begins here.</p>
+    </section>
+
+    <section class="panel">
+        <h2>28-Day Roadmap</h2>
+        <div class="weeks" id="roadmap"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Daily Study Notes</h2>
+        <textarea id="notes"
+        placeholder="Write what you learned today..."></textarea>
+
+        <p>
+            <button onclick="saveNotes()">
+                Save Notes
+            </button>
+        </p>
+        <small id="saveStatus"></small>
+    </section>
+
+    <section class="panel">
+        <h2>Learning Toolkit</h2>
+        <div class="resources">
+            <a href="https://chatgpt.com/"
+               target="_blank" rel="noopener">
+               ChatGPT
+            </a>
+
+            <a href="https://gemini.google.com/"
+               target="_blank" rel="noopener">
+               Gemini
+            </a>
+
+            <a href="https://www.canva.com/"
+               target="_blank" rel="noopener">
+               Canva
+            </a>
+
+            <a href="https://colab.research.google.com/"
+               target="_blank" rel="noopener">
+               Google Colab
+            </a>
+
+            <a href="https://github.com/"
+               target="_blank" rel="noopener">
+               GitHub
+            </a>
+
+            <a href="https://www.notion.so/"
+               target="_blank" rel="noopener">
+               Notion
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Azani Digital Solutions © 2027
+    <br>
+    Your AI learning journey.
+</footer>
+
+<script>
+const weeks = [
+    {
+        title: "Week 1",
+        focus: "AI Fundamentals",
+        tasks: [
+            "Introduction to AI",
+            "Understanding ChatGPT",
+            "Prompt engineering basics",
+            "Exploring Gemini",
+            "AI hallucinations and accuracy",
+            "Research with AI",
+            "Week 1 mini project"
+        ]
+    },
+    {
+        title: "Week 2",
+        focus: "AI & Digital Business",
+        tasks: [
+            "Introduction to Canva",
+            "AI graphic design",
+            "Business branding",
+            "Writing with AI",
+            "Digital service ideas",
+            "Creating a service catalogue",
+            "Azani business mini project"
+        ]
+    },
+    {
+        title: "Week 3",
+        focus: "Coding & Automation",
+        tasks: [
+            "Introduction to Python",
+            "Variables and data types",
+            "Conditions and loops",
+            "Functions",
+            "Coding with AI assistance",
+            "Simple task automation",
+            "Python mini project"
+        ]
+    },
+    {
+        title: "Week 4",
+        focus: "Practical AI Projects",
+        tasks: [
+            "Introduction to HTML",
+            "Introduction to CSS",
+            "JavaScript basics",
+            "Build a business webpage",
+            "Improve your webpage",
+            "Prepare your portfolio",
+            "Final challenge presentation"
+        ]
+    }
+];
+
+const roadmap = document.getElementById("roadmap");
+
+let dayNumber = 0;
+
+weeks.forEach((week, weekIndex) => {
+    const card = document.createElement("article");
+    card.className = "week";
+
+    const heading = document.createElement("h3");
+    heading.textContent = week.title;
+
+    const focus = document.createElement("p");
+    focus.textContent = week.focus;
+
+    card.append(heading, focus);
+
+    week.tasks.forEach(task => {
+        dayNumber++;
+
+        const label = document.createElement("label");
+        label.className = "day";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.dataset.day = dayNumber;
+
+        checkbox.checked =
+            localStorage.getItem("azani-day-" + dayNumber)
+            === "true";
+
+        const text = document.createElement("span");
+        text.textContent = "Day " + dayNumber + ": " + task;
+
+        checkbox.addEventListener("change", () => {
+            localStorage.setItem(
+                "azani-day-" + checkbox.dataset.day,
+                checkbox.checked
+            );
+            updateProgress();
+        });
+
+        label.append(checkbox, text);
+        card.appendChild(label);
+    });
+
+    roadmap.appendChild(card);
+});
+
+function updateProgress() {
+    const completed = document.querySelectorAll(
+        '.day input:checked'
+    ).length;
+
+    const percentage = Math.round(completed / 28 * 100);
+
+    document.getElementById("completed").textContent = completed;
+    document.getElementById("remaining").textContent = 28 - completed;
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+    document.getElementById("message").textContent =
+        completed === 28
+        ? "Congratulations! Challenge completed!"
+        : "Keep going. Every completed day builds your skills.";
+}
+
+const notes = document.getElementById("notes");
+
+notes.value = localStorage.getItem("azani-notes") || "";
+
+function saveNotes() {
+    localStorage.setItem("azani-notes", notes.value);
+    document.getElementById("saveStatus").textContent =
+        "Notes saved successfully!";
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
